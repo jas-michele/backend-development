@@ -1,9 +1,9 @@
-const {Schema, model} = require('express');
+const {Schema, model} = require('mongoose');
 const bcrypt = require('bcrypt');
 
 const userSchema = new Schema({
     username: {
-        trype: String,
+        type: String,
         required: true,
         unique: true,
         trim: true,
