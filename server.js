@@ -14,7 +14,7 @@ app.use(express.json());
 
 app.use('/api/users', userRoutes);
 app.use('/api/projects', projRoutes)
-app.use('/api/projects', taskRoutes);
+app.use('/api', taskRoutes);
 
 app.listen(PORT, () => {
     console.log(`Running on localhost: ${PORT}`)

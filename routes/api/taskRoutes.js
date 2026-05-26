@@ -4,7 +4,7 @@ const { authMiddleware} = require('../../utils/auth');
 
 router.use(authMiddleware);
 
-router.post('/:projectId/tasks', async (req, res) => {
+router.post('/projects/:projectId/tasks', async (req, res) => {
     try {
 
         const task = await Task.create({
@@ -22,9 +22,14 @@ router.post('/:projectId/tasks', async (req, res) => {
     }
 })
 
-router.get('/:projectId/tsaks', asynce (req, res) => {
+router.get('/projects/:projectId/tasks', async (req, res) => {
 
-    try
+    try {
+        const tasks = await Task.find({ project: req.params.projectId});
+        res.json(tasks);
+    } catch (error) {
+        res.status(500).json(error)
+    }
 })
 
 module.exports = router;
