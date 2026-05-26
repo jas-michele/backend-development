@@ -19,3 +19,6 @@ const projectSchema = new Schema({
         required: true
     }
 })
+
+const Project = model('Project', projectSchema);
+module.exports = Project;
