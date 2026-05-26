@@ -63,4 +63,32 @@ router.put('/tasks/:taskId', async (req, res) => {
     }
 })
 
+router.delete('/tasks/:taskId', async (req, res) => {
+    try {
+        const task = await Task.findById(req.params.taskId);
+
+        if(!task) {
+            return res.status(404).json({
+                message: "No task with this id "
+            })
+        }
+
+        const project = await Project.findById(task.project);
+
+        if(project.user.toString() !== req.user._id.toString()) {
+            return res.status(403).json({
+                message: "User is not authorized to delete task"
+            })
+        }
+
+        await Task.findByIdAndDelete(req.params.taskId);
+        res.json({
+            message: "Task deleted successfully"
+        })
+    } catch (error) {
+        res.status(500).json(error);
+        
+    }
+})
+
 module.exports = router;
