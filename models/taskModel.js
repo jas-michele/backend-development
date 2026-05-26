@@ -21,3 +21,6 @@ const taskSchema = new Schema({
         required: true,
     }
 })
+
+const Task = model('Task', taskSchema);
+module.exports = Task;
