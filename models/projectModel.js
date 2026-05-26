@@ -1,0 +1,21 @@
+const {Schema, model} = require('express');
+
+const User = require('./userModel');
+
+const projectSchema = new Schema({
+    projectname: {
+        type: String,
+        required: true,
+        unique: true,
+        trim: true
+    },
+    description: {
+        type: String,
+        required: true,
+    }, 
+    user: {
+        type: Schema.Types.ObjectId,
+        ref: 'User',
+        required: true
+    }
+})
