@@ -84,4 +84,32 @@ router.put('/:id', async (req, res) => {
     }
 })
 
+router.delete('/:id', async (req, res) => {
+
+    try {
+        const project = await Project.findById(req.params.id);
+
+        if(!project) {
+            return res.status(404).json({
+                message: "No project with this id"
+            });
+        }
+
+        if (project.user.toString() !== req.user._id.toString()) {
+            return res.status(403).json({ message: "User is not authorized to delete this project" });
+        }
+
+           await Project.findByIdAndDelete(req.params.id)
+           res.json({
+            message: 'Project deleted successfully'
+           })
+    } catch (error) {
+        res.status(500).json(error)
+    }
+
+})
+
+
+ 
+
 module.exports = router;
