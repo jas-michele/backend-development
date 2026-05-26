@@ -1,4 +1,5 @@
 const router = require('express').Router();
+const Project = require('../../models/projectModel');
 const Task = require('../../models/taskModel');
 const { authMiddleware} = require('../../utils/auth');
 
@@ -27,6 +28,36 @@ router.get('/projects/:projectId/tasks', async (req, res) => {
     try {
         const tasks = await Task.find({ project: req.params.projectId});
         res.json(tasks);
+    } catch (error) {
+        res.status(500).json(error)
+    }
+})
+
+router.put('/tasks/:taskId', async (req, res) => {
+    try {
+        const task = await Task.findById(req.params.taskId);
+ 
+        if(!task) {
+            return res.status(400).json({
+                message: "No task found with this id"
+            })
+        }
+
+        const project = await Project.findById(task.project);
+
+        if (project.user.toString() !== req.user._id.toString()) {
+            return res.status(403).json({
+                message: "User is not authorized to update this task"
+            })
+        }
+
+        const updateTask = await Task.findByIdAndUpdate(
+            req.params.taskId,
+            req.body,
+            { new: true}
+        );
+
+        res.json(updateTask)
     } catch (error) {
         res.status(500).json(error)
     }
